@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #f857a6, #ff5858);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        overflow: hidden;
+    }
+
+    .open-screen, .card {
+        position: absolute;
+        text-align: center;
+        width: 90%;
+        max-width: 380px;
+    }
+
+    .open-screen {
+        cursor: pointer;
+        animation: fadeIn 1.5s ease;
+    }
+
+    .open-btn {
+        font-size: 22px;
+        padding: 18px 28px;
+        border-radius: 50px;
+        background: rgba(255,255,255,0.2);
+        border: 1px solid rgba(255,255,255,0.4);
+        backdrop-filter: blur(10px);
+    }
+
+    .heart {
+        font-size: 42px;
+        margin-bottom: 10px;
+        animation: pulse 1.5s infinite;
+    }
+
+    .card {
+        display: none;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        border-radius: 22px;
+        padding: 30px 24px;
+        box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+        animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 12px;
+    }
+
+    p {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 14px;
+        opacity: 0;
+        animation: textFade 1s forwards;
+    }
+
+    p:nth-of-type(1) { animation-delay: 0.5s; }
+    p:nth-of-type(2) { animation-delay: 1.2s; }
+    p:nth-of-type(3) { animation-delay: 2s; }
+    p:nth-of-type(4) { animation-delay: 2.8s; }
+
+    .from {
+        margin-top: 18px;
+        font-size: 14px;
+        opacity: 0;
+        animation: textFade 1s forwards;
+        animation-delay: 3.6s;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.25); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes textFade {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- OPEN SCREEN -->
+<div class="open-screen" onclick="openCard()">
+    <div class="heart">💌</div>
+    <div class="open-btn">Tap to Open</div>
+</div>
+
+<!-- PROPOSAL CARD -->
+<div class="card" id="proposalCard">
+    <h1>Happy Proposal Day ❤️</h1>
+
+    <p>
+        I didn’t plan to fall for you,  
+        but every moment with you felt right.
+    </p>
+
+    <p>
+        You became my comfort,  
+        my smile, and my favorite thought.
+    </p>
+
+    <p>
+        With you, love feels calm, real,  
+        and something I want forever.
+    </p>
+
+    <p>
+        So today, I ask you from my heart —
+        <strong>will you be mine?</strong>
+    </p>
+
+    <div class="from">
+        Always yours,<br>
+        <strong>— Utkarsh</strong>
+    </div>
+</div>
+
+<script>
+function openCard() {
+    document.querySelector('.open-screen').style.display = 'none';
+    document.getElementById('proposalCard').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
